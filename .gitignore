@@ -1,0 +1,39 @@
+# Secrets & environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Android signing & build artifacts
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+.gradle/
+android/local.properties
+android/.idea/
+android/build/
+android/*/build/
+*.apk
+*.aab
+
+# Node / TypeScript / Extension build artifacts
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.vite/
+*.tsbuildinfo
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
