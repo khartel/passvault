@@ -2,17 +2,17 @@
 
 Updated: 2026-12-03. Keep this focused on active actions; canonical phase details live in [`phases/`](./phases/) and unresolved owner choices live in [`open-questions.md`](./open-questions.md).
 
-## Current Gate: Pre-Coding Alignment
-- [ ] Owner reviews updated roadmap and authorises **Phase 00 (spec-only)** — drafting `spec/` contracts and deterministic test vectors (no app code yet).
-- [ ] Before **Phase 01**: Close `Q-01`, `Q-02`, and `Q-03` in [`open-questions.md`](./open-questions.md), review Phase 00 spec, and give separate implementation approval.
+## Current Gate: Ready for Phase 01 Approval
+- [x] Owner authorised **Phase 00 (spec-only)** — `spec/` contracts and deterministic `test-vectors.json` completed & Codex-signed-off.
+- [ ] Before **Phase 01**: Owner reviews `spec/`, closes `Q-01`, `Q-02`, and `Q-03` in [`open-questions.md`](./open-questions.md), and gives separate implementation approval.
 
 ---
 
-## Phase 00 — Spec, Crypto & Threat Model (Spec-Only)
-- [ ] Write `spec/threat-model.md` (assets, attackers, visible metadata list, `ADR-007` offline-guessing trade-off, v1 limits).
-- [ ] Write `spec/vault-format.md` (envelope & AAD byte encodings, versioned key-wrapping scheme slot, passphrase UTF-8 policy, provisional Argon2id bounds, key lifecycle/rotation, Recovery Kit, standalone export, encrypted autofill matching contract).
-- [ ] Write `spec/sync-protocol.md` (vendor-neutral contract, managed auth + `devices`-table revocation on reads/writes, `vaultVersion` snapshot pull, revision-checked writes + `mutationId`, permanent deletion markers, Postgres RPC + RLS vs. Edge Function note).
-- [ ] Generate `spec/test-vectors.json` (deterministic vectors, fixed nonces strictly for test vectors only).
+## Phase 00 — Spec, Crypto & Threat Model (Spec-Only) — ✅ Complete
+- [x] Write `spec/threat-model.md` (assets, attackers, visible metadata list, `ADR-007` offline-guessing trade-off, narrow rollback/revocation limits).
+- [x] Write `spec/vault-format.md` (canonical encodings, AAD framing, versioned key-wrapping scheme slot, passphrase NFC + surrogate/size rules, provisional Argon2id bounds, compromise-specific key rotation, Recovery Kit, standalone export restore policy, encrypted autofill matching & mandatory Android `signingCertSha256`).
+- [x] Write `spec/sync-protocol.md` (vendor-neutral contract, session-bound `devices` revocation on reads/writes, `enrollVault`/`registerDevice` bootstrap exceptions, `vaultVersion` snapshot pull, revision-checked writes + `mutationId` request hash, permanent deletion markers, two-slot durable outbox + monotonic `server_records`, Postgres RPC + RLS).
+- [x] Generate & independently verify `spec/test-vectors.json` against local `libsodium.so.23` (including 10 parser-rejection cases; fixed nonces strictly test-only).
 
 ## Phase 01 — Foundations, Supply-Chain Basics & Autofill Go/No-Go Spikes
 - [ ] Initialize Git + monorepo (`spec/`, `backend/`, `extension/`, `android/`), lockfiles, pinned Libsodium smoke tests, and restrictive MV3 CSP.

@@ -27,7 +27,7 @@ This folder is the living source of truth for PassVault's architecture, cryptogr
 
 | Phase | File | Status | Focus |
 |---|---|---|---|
-| 00 — Spec, Crypto & Threat Model | [phase-00-spec-and-threat-model.md](./phases/phase-00-spec-and-threat-model.md) | ⬜ Not started | Spec-only: threat model, vault/crypto wire format, simplified sync contract, golden test vectors |
+| 00 — Spec, Crypto & Threat Model | [phase-00-spec-and-threat-model.md](./phases/phase-00-spec-and-threat-model.md) | ✅ Complete (Codex signed off) | `spec/threat-model.md`, `vault-format.md`, `sync-protocol.md`, `test-vectors.json` verified against `libsodium.so.23` |
 | 01 — Foundations & Autofill Spikes | [phase-01-foundations-and-autofill-spikes.md](./phases/phase-01-foundations-and-autofill-spikes.md) | ⬜ Not started | Repo/supply-chain setup, Brave MV3 spike, Android `AutofillService` + mobile browser Go/No-Go spike |
 | 02 — Local Encrypted Vault | [phase-02-local-encrypted-vault.md](./phases/phase-02-local-encrypted-vault.md) | ⬜ Not started | Local encrypted IndexedDB + Room/SQLite, Argon2id/XChaCha20-Poly1305, Android hardening, standalone export |
 | 03 — Sync & Two-Device Loop (03A/03B/03C) | [phase-03-sync-backend-and-two-device-loop.md](./phases/phase-03-sync-backend-and-two-device-loop.md) | ⬜ Not started | Local Supabase CLI sync (03A Brave ↔ API, 03B Android two-way, 03C Recovery Kit & revocation) — **v1 Milestone** |

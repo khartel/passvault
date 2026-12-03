@@ -42,7 +42,7 @@ Every non-obvious product, security, or technical choice for PassVault is record
 - Separate server sign-in (managed auth) from vault unlock (master passphrase never leaves the client).
 - Random 256-bit Vault Key wrapped with an **Argon2id**-derived key (provisional parameters + safe bounds, benchmarked on physical Android in Phase 02).
 - Reserve a **versioned key-wrapping scheme slot** in `spec/vault-format.md` so a future v2 could add a device-held Secret Key without a wire-format rewrite (`ADR-007`).
-- Record encryption via **Libsodium XChaCha20-Poly1305** with a fresh random 192-bit nonce per write and Associated Data binding `(vaultId, recordId, formatVersion, recordType)`.
+- Record encryption via **Libsodium XChaCha20-Poly1305** with a fresh random 192-bit nonce per write and Associated Data binding `(envelopeType, vaultId, recordId, formatVersion, keyVersion)` — keeping specific item subtype (`kind`: `login` vs. `note`) encrypted inside the payload.
 - Design an offline **Recovery Kit** (high-entropy recovery key independently wrapping a second copy of the Vault Key) and a **standalone server-unavailable encrypted export** before using real credentials.
 **Why:** Ensures a database breach exposes only ciphertext, avoids nonce-reuse pitfalls, prevents cross-record/cross-vault ciphertext swapping, and prevents permanent lockout on either forgotten passphrase or server outage.
 **Consequence:** Server cannot search, index, or recover plaintext passwords. Search and domain matching happen locally in memory after unlock.

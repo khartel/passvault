@@ -4,6 +4,28 @@ Chronological log of finished work, planning milestones, bugs caught during test
 
 ---
 
+## 2026-12-03 — Phase 00 Complete: Threat Model, Vault/Crypto Spec, Sync Protocol & Golden Vectors
+
+**What changed:**
+- Drafted all four Phase 00 `spec/` artifacts following owner approval:
+  - `spec/threat-model.md` — assets, trust boundaries, attacker models, complete server-visible metadata inventory, honest rollback/omission & offline-device revocation limits.
+  - `spec/vault-format.md` — canonical encodings (padded Base64, lossless decimal-string `BIGINT`s, NFC passphrase + unpaired-surrogate & size bounds), length-prefixed AAD framing (`envelopeType` authenticated, item `kind` encrypted), versioned key-wrapping scheme slot (`ADR-007`), provisional Argon2id bounds, Recovery Kit strict Base32 decoding, standalone server-unavailable export & clean-device restore policy, compromise-specific key rotation + old-key outbox preservation, and encrypted autofill matching with mandatory Android `signingCertSha256`.
+  - `spec/sync-protocol.md` — vendor-neutral `SyncTransport`, session-bound `devices` revocation (`auth.jwt() ->> 'session_id'`) on reads/writes + closed direct table access, narrowly scoped `enrollVault`/`registerDevice` bootstrap exceptions, single-SQL consistent `pullSnapshot` (`lastSeenVaultVersion` starting at `null`, advancing only on snapshot apply), locked `pushMutation` with `mutationId` request-hash idempotency + permanent non-resurrectable tombstones, conditional `updateKeyWrap`/`rotateVaultKey`, and two-slot durable outbox (`inFlightMutation` + `pendingDraft` with persisted `baseRevision`) + monotonic `server_records`.
+  - `spec/test-vectors.json` — generated with real local `libsodium.so.23` (Argon2id13 + XChaCha20-Poly1305), covering fast NFC/NFD KDF, provisional default KDF (64 MiB), passphrase wrap, recovery wrap + printable `PV1-...` Recovery Kit, vault record, standalone export, 4 AAD tamper cases, and 10 parser-rejection cases.
+- Added root `README.md` (Codex-signed-off) and committed/pushed Phase 00 (`spec/`, `README.md`, and updated `projects_roadmap/`) to `https://github.com/khartel/passvault.git` per explicit owner instruction.
+- Updated `AGENTS.md`, `projects_roadmap/README.md`, `todo.md`, `decisions.md` (`ADR-004`), `phases/phase-00-spec-and-threat-model.md`, and `verification-checklist.md`.
+
+**Verification:**
+- Generated and verified all positive & tamper vectors against `/usr/lib/x86_64-linux-gnu/libsodium.so.23`.
+- **Codex Review (3 rounds on Phase 00, session `01a23af8-3fec-7580-ba33-7301bd81d400`):** Independently re-verified all Argon2id, AEAD, AAD-tamper, Recovery Kit, and 10 parser-rejection fixtures against `libsodium.so.23` (1.0.18). Caught and helped fix `lastSeenVaultVersion` race, session-bound device auth, bootstrap enrollment contracts, two-slot immutable outbox + monotonic `server_records`, and compromise-specific rotation. Final verdict: **`SIGN OFF — Phase 00 spec approved`**.
+- **Claude Review (Phase 00):** Independently verified both Argon2id vectors (incl. NFC/NFD) and AEAD vectors against local `libsodium.so.23`; raised 5 practical spec clarifications (cold-start forced full pull, explicit re-enrollment test after revocation, ~1,000-record v1 snapshot ceiling, Android locked-state zero-leakage rule, and `AGENTS.md` Git state wording) — all 5 folded into `spec/` and `AGENTS.md` without modifying `test-vectors.json`.
+- Spec-only turn; no application code written and no new Git commits made.
+
+**Remaining caveats / next step:**
+- Awaiting owner review of `spec/`, closure of `Q-01`–`Q-03` in `open-questions.md`, and separate owner approval to start **Phase 01** (and optional instruction if you'd like Phase 00 committed & pushed to GitHub).
+
+---
+
 ## 2026-12-03 — Pre-Coding Architecture Discussion, Multi-Agent Review & Roadmap Simplification
 
 **What changed:**

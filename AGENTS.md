@@ -14,9 +14,8 @@ Read these files before acting:
 
 ## Current Authorisation Boundary
 
-- **2026-12-03 (Pre-coding planning only):** The user requested a pre-coding discussion and roadmap setup modeled after sibling personal projects (`telebackup`, `rent_webapp`, `business_webapp`). **No application code, dependencies, or Git commits are authorised yet.**
-  - **Phase 00 (spec-only):** Requires explicit owner authorisation to draft `spec/` documents and generate deterministic test-vector artifacts.
-  - **Phase 01+ (implementation):** Requires a reviewed Phase 00 spec, closed `Q-01`–`Q-03`, and separate owner implementation approval.
+- **2026-12-03 (Phase 00 complete — awaiting Phase 01 approval):** The owner authorised Phase 00 (spec-only). All four `spec/` artifacts (`threat-model.md`, `vault-format.md`, `sync-protocol.md`, `test-vectors.json`) are complete, independently verified against local `libsodium.so.23`, and Codex-signed-off.
+  - **Phase 01+ (implementation):** **No application code, dependencies, or new Git commits are authorised yet.** (Initial roadmap commit `f5051a0` is already pushed; committing Phase 00 or starting Phase 01 requires explicit owner approval, review of `spec/`, and closure of `Q-01`–`Q-03` in `projects_roadmap/open-questions.md`.)
 
 ## Non-Negotiable Rules (Summary)
 

@@ -10,7 +10,7 @@ Updated: 2026-12-03.
 
 | Suite | Command | Last Recorded Result | Date |
 |---|---|---|---|
-| Cross-platform crypto vectors (`spec/`) | *TBD in Phase 00/02* | Not yet created | — |
+| Cross-platform crypto vectors (`spec/test-vectors.json`) | Independent `libsodium.so.23` (1.0.18) verification | Both Argon2id vectors (incl. NFC/NFD), all 4 AEAD decrypts, all 4 AAD tamper rejections, Recovery Kit Base32, & 10 parser-rejection fixtures verified | 2026-12-03 |
 | Local Supabase RLS & sync tests (`backend/`) | *TBD in Phase 03A* | Not yet created | — |
 | Brave extension (`extension/`) | *TBD in Phase 01* | Not yet created | — |
 | Android app (`android/`) | *TBD in Phase 01* | Not yet created | — |

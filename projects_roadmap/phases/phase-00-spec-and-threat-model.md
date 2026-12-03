@@ -13,7 +13,7 @@ In a cross-platform password manager (TypeScript in Brave + Kotlin on Android), 
 - `spec/threat-model.md`:
   - Protected assets, attacker models (breached server, stolen backup, malicious webpage, lost unlocked device), trust boundaries, explicit list of server-visible operational metadata (including whether `recordType` is visible in the outer envelope or kept inside the encrypted payload), offline Argon2id guessing trade-off (`ADR-007`), and explicit v1 non-goals/limits (including server rollback/withholding and offline-device data retention after revocation).
 - `spec/vault-format.md`:
-  - Exact versioned wire/envelope encodings and AAD byte encodings binding `(vaultId, recordId, formatVersion, recordType)` with explicit domain separation for key wrap vs. record encryption.
+  - Exact versioned wire/envelope encodings and AAD byte encodings binding `(envelopeType, vaultId, recordId, formatVersion, keyVersion)` with explicit domain separation for key wrap vs. record encryption (keeping item subtype `kind` encrypted inside the payload).
   - **Versioned key-wrapping scheme slot** (`ADR-007`) so v1 uses a passphrase-derived key while a future v2 can add a device-held Secret Key without a breaking wire-format rewrite.
   - Passphrase UTF-8 normalization policy, provisional Argon2id KDF parameters + min/max safety bounds (kept provisional until Phase 02 benchmarks on the owner's actual Android phone), and Libsodium XChaCha20-Poly1305 AEAD layout.
   - Lifecycle rules for **passphrase changes**, **recovery-key replacement**, **vault-key rotation**, and how stale clients and older backups behave after rotation.

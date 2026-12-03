@@ -1,0 +1,271 @@
+{
+  "specVersion": 1,
+  "generatedWith": "libsodium.so.23 (crypto_pwhash ARGON2ID13 + crypto_aead_xchacha20poly1305_ietf)",
+  "warning": "FIXED NONCES AND TEST KEYS ARE FOR DETERMINISTIC TEST VECTORS ONLY. Production writes MUST generate fresh random 24-byte nonces and random 32-byte keys from an OS CSPRNG.",
+  "kdfVectors": [
+    {
+      "id": "kdf-argon2id13-nfc-fast",
+      "testOnlyLowKdf": true,
+      "note": "Low memlimit (8 MiB) for fast unit tests; proves NFD and NFC passphrases derive the exact same key. Production clients MUST reject memlimit < 32 MiB outside test mode.",
+      "alg": "argon2id13",
+      "passphraseNfc": "café-correct-horse-battery-staple",
+      "passphraseNfd": "café-correct-horse-battery-staple",
+      "opslimit": 2,
+      "memlimit": 8388608,
+      "saltHex": "000102030405060708090a0b0c0d0e0f",
+      "saltB64": "AAECAwQFBgcICQoLDA0ODw==",
+      "derivedKeyHex": "bbbd05f23a21f2655bc257b47b97a055238dd868eb904e183809af1c23a32319",
+      "derivedKeyB64": "u70F8joh8mVbwle0e5egVSON2GjrkE4YOAmvHCOjIxk="
+    },
+    {
+      "id": "kdf-argon2id13-provisional-default",
+      "testOnlyLowKdf": false,
+      "note": "Provisional v1 production default (opslimit=3, memlimit=64 MiB), within enforced bounds [2..10] and [32..256 MiB].",
+      "alg": "argon2id13",
+      "passphraseNfc": "café-correct-horse-battery-staple",
+      "opslimit": 3,
+      "memlimit": 67108864,
+      "saltHex": "101112131415161718191a1b1c1d1e1f",
+      "saltB64": "EBESExQVFhcYGRobHB0eHw==",
+      "derivedKeyHex": "9ca7e07dfcb956589723b9557fb6241d6343c74e1005f7832c48d7d1dbc41387",
+      "derivedKeyB64": "nKfgffy5VliXI7lVf7YkHWNDx04QBfeDLEjX0dvEE4c="
+    }
+  ],
+  "keyWrapPassphraseVector": {
+    "id": "wrap-vk-passphrase-v1",
+    "vaultId": "11111111-1111-4111-8111-111111111111",
+    "formatVersion": 1,
+    "wrapSchemeVersion": 1,
+    "keyVersion": 1,
+    "wrappingKeyHex": "9ca7e07dfcb956589723b9557fb6241d6343c74e1005f7832c48d7d1dbc41387",
+    "vaultKeyHex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "aadFields": [
+      "passvault:v1",
+      "key_wrap_passphrase",
+      "11111111-1111-4111-8111-111111111111",
+      "1",
+      "1",
+      "1"
+    ],
+    "aadHex": "0000000c706173737661756c743a7631000000136b65795f777261705f706173737068726173650000002431313131313131312d313131312d343131312d383131312d313131313131313131313131000000013100000001310000000131",
+    "nonceHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7",
+    "nonceB64": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3",
+    "ciphertextHex": "680e0339aba7425dc00b0a83cc4551368a739146735e06205acb96f434e6793f1ea926990e25299e170d25b3a870fe85",
+    "ciphertextB64": "aA4DOaunQl3ACwqDzEVRNopzkUZzXgYgWsuW9DTmeT8eqSaZDiUpnhcNJbOocP6F",
+    "tamperCases": [
+      {
+        "name": "wrong-envelope-type-in-aad",
+        "aadFields": [
+          "passvault:v1",
+          "key_wrap_recovery",
+          "11111111-1111-4111-8111-111111111111",
+          "1",
+          "1",
+          "1"
+        ],
+        "expectedError": "AEAD_AUTH_FAILED"
+      },
+      {
+        "name": "wrong-vault-id-in-aad",
+        "aadFields": [
+          "passvault:v1",
+          "key_wrap_passphrase",
+          "99999999-9999-4999-8999-999999999999",
+          "1",
+          "1",
+          "1"
+        ],
+        "expectedError": "AEAD_AUTH_FAILED"
+      }
+    ]
+  },
+  "keyWrapRecoveryVector": {
+    "id": "wrap-vk-recovery-v1",
+    "vaultId": "11111111-1111-4111-8111-111111111111",
+    "formatVersion": 1,
+    "recoveryKeyVersion": 1,
+    "keyVersion": 1,
+    "recoveryKeyHex": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    "recoveryKeyPrintable": "PV1-73OL-VGDW-KQZB-B7W4-XKMH-MVBS-CD7N-ZOUY-OZKD-EEH6-3S5J-Q5SU-GIIA",
+    "vaultKeyHex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "aadFields": [
+      "passvault:v1",
+      "key_wrap_recovery",
+      "11111111-1111-4111-8111-111111111111",
+      "1",
+      "1",
+      "1"
+    ],
+    "aadHex": "0000000c706173737661756c743a7631000000116b65795f777261705f7265636f766572790000002431313131313131312d313131312d343131312d383131312d313131313131313131313131000000013100000001310000000131",
+    "nonceHex": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7",
+    "nonceB64": "sLGys7S1tre4ubq7vL2+v8DBwsPExcbH",
+    "ciphertextHex": "039d72fcb57fab13c28988133e755b14016b403aebc8b8c84a75ad770f9fe1f9e29235fcbe107a9c9112f638dd604f89",
+    "ciphertextB64": "A51y/LV/qxPCiYgTPnVbFAFrQDrryLjISnWtdw+f4fnikjX8vhB6nJES9jjdYE+J"
+  },
+  "vaultRecordVector": {
+    "id": "record-login-v1",
+    "vaultId": "11111111-1111-4111-8111-111111111111",
+    "recordId": "22222222-2222-4222-8222-222222222222",
+    "formatVersion": 1,
+    "keyVersion": 1,
+    "vaultKeyHex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "plaintextUtf8": "{\"schemaVersion\":1,\"kind\":\"login\",\"title\":\"Example Dummy Login\",\"username\":\"dummy@example.com\",\"password\":\"DummyPassword!2026\",\"origins\":[\"https://example.com\"],\"androidApps\":[],\"notes\":\"Test vector only\",\"conflictOf\":null,\"conflictReason\":null,\"createdAt\":\"2026-12-03T10:00:00Z\",\"updatedAt\":\"2026-12-03T10:00:00Z\"}",
+    "aadFields": [
+      "passvault:v1",
+      "vault_record",
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222",
+      "1",
+      "1"
+    ],
+    "aadHex": "0000000c706173737661756c743a76310000000c7661756c745f7265636f72640000002431313131313131312d313131312d343131312d383131312d3131313131313131313131310000002432323232323232322d323232322d343232322d383232322d32323232323232323232323200000001310000000131",
+    "nonceHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7",
+    "nonceB64": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX",
+    "ciphertextHex": "907d8634998d3ac301cf1478b05a956473a517bdbd207fa463d515c136375a1fb2672d874ca50e39b8ec53d0421fa5befbd1aa53da3d1e991c9c1317750cf64d7c92f6bbb573f7f350da2b23b05b6ed9a33c77790b4fbbf74b2b6cf755839250533c0168fc70a778452b372676e8065ae71fdcf569b91de759b418f4baa37abec6a072d4015b50701a82ea59ddefd0294f74905f2a2dceea99ebfe4dc623f347368041de081194e4d60c681e988636b27f9411298dbced1b18d1411b87dcc7af47dba4e538d769adcadf0e3fe3e00b9f37c2e6b41b643c3a560f8d89dcbcb038390f920e5b58b1de511a3d424b631fa8a0e9d051807a092999c64bd284f873d499c61ea74b40ca0fa18447a51c3d35cc2bbb7baf711025d171904925bb4205ce0de6190daa9167f3f1036f3417953e9d0063b4a3452c0c42592b947887e723daa5217c20ef1815b02d8ffd",
+    "ciphertextB64": "kH2GNJmNOsMBzxR4sFqVZHOlF729IH+kY9UVwTY3Wh+yZy2HTKUOObjsU9BCH6W++9GqU9o9HpkcnBMXdQz2TXyS9ru1c/fzUNorI7BbbtmjPHd5C0+790srbPdVg5JQUzwBaPxwp3hFKzcmdugGWucf3PVpuR3nWbQY9Lqjer7GoHLUAVtQcBqC6lnd79ApT3SQXyotzuqZ6/5NxiPzRzaAQd4IEZTk1gxoHpiGNrJ/lBEpjbztGxjRQRuH3MevR9uk5TjXaa3K3w4/4+ALnzfC5rQbZDw6Vg+Nidy8sDg5D5IOW1ix3lEaPUJLYx+ooOnQUYB6CSmZxkvShPhz1JnGHqdLQMoPoYRHpRw9Ncwru3uvcRAl0XGQSSW7QgXODeYZDaqRZ/PxA280F5U+nQBjtKNFLAxCWSuUeIfnI9qlIXwg7xgVsC2P/Q==",
+    "tamperCases": [
+      {
+        "name": "swapped-record-id-in-aad",
+        "aadFields": [
+          "passvault:v1",
+          "vault_record",
+          "11111111-1111-4111-8111-111111111111",
+          "99999999-9999-4999-8999-999999999999",
+          "1",
+          "1"
+        ],
+        "expectedError": "AEAD_AUTH_FAILED"
+      },
+      {
+        "name": "wrong-key-version-in-aad",
+        "aadFields": [
+          "passvault:v1",
+          "vault_record",
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "1",
+          "2"
+        ],
+        "expectedError": "AEAD_AUTH_FAILED"
+      }
+    ]
+  },
+  "exportBundleVector": {
+    "id": "export-bundle-v1",
+    "testOnlyLowKdf": true,
+    "exportId": "33333333-3333-4333-8333-333333333333",
+    "formatVersion": 1,
+    "wrapSchemeVersion": 1,
+    "kdf": {
+      "alg": "argon2id13",
+      "opslimit": 2,
+      "memlimit": 8388608,
+      "saltHex": "202122232425262728292a2b2c2d2e2f",
+      "saltB64": "ICEiIyQlJicoKSorLC0uLw=="
+    },
+    "passphraseNfc": "café-correct-horse-battery-staple",
+    "derivedKeyHex": "447a1958fe85ca99d2acdfcf2faa39183a611d69a64b754a56d8a415e4e69641",
+    "plaintextUtf8": "{\"exportSchemaVersion\":1,\"records\":[{\"recordId\":\"22222222-2222-4222-8222-222222222222\",\"payload\":{\"schemaVersion\":1,\"kind\":\"login\",\"title\":\"Example Dummy Login\",\"username\":\"dummy@example.com\",\"password\":\"DummyPassword!2026\",\"origins\":[\"https://example.com\"],\"androidApps\":[],\"notes\":\"Test vector only\",\"conflictOf\":null,\"conflictReason\":null,\"createdAt\":\"2026-12-03T10:00:00Z\",\"updatedAt\":\"2026-12-03T10:00:00Z\"}}]}",
+    "aadFields": [
+      "passvault:v1",
+      "export_bundle",
+      "33333333-3333-4333-8333-333333333333",
+      "1",
+      "1"
+    ],
+    "aadHex": "0000000c706173737661756c743a76310000000d6578706f72745f62756e646c650000002433333333333333332d333333332d343333332d383333332d33333333333333333333333300000001310000000131",
+    "nonceHex": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7",
+    "nonceB64": "0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn",
+    "ciphertextHex": "e38d3e2c105b7ba0f38ab997c52cea6ead1ec64eed08b5e2ab3809266e2201636f023dc0b3426eada2d75f1bea648e231dc590f5df94aba270420657b22d74faa324eab1d1bbf5d9b1a58ddaf24e39e6410bd7354f616956d73cb4bc34d3104bd9a74322306e3b5e7192245ba30ee0bb119aed8dca44645abebe46a16f08c5f1a76169cfcd649cb10dc8cb908265a34b751bc918faef687d72aa18922d336aa30182e0218514c016f5c20bb6f60479474404aecfbc5ada6e83034ac06222b6b80137de86722d802029e009d38fef02c455cbd3f41fc1b29f2cf112c5e65408a0a1791c8c3d2ffb7a9481a14e728e6c1801def561548adb131ff71e235c9315d0c7a32dc8a978013ddd6f84e807ce5b14d5fe3d71872b973552f8422ef6f6a15f47fbaaad44d058f66c84dc7e41b20687e1a5328d023024c8672b5d44416e9861063e494aad8d179b6b2bedab82e205e656443e476f15f8e65de42fce202c3c5ea0b7c35bac2710f66bc2e318e1d0c3042adac1e2e1ef381134133cc1b1d13bb28d467d1b1603eefb9267a6024700ba8f7ef5483ff7eac3c7909457056d520a43926e9082730187e8561d8f4a35a418",
+    "ciphertextB64": "440+LBBbe6DzirmXxSzqbq0exk7tCLXiqzgJJm4iAWNvAj3As0JuraLXXxvqZI4jHcWQ9d+Uq6JwQgZXsi10+qMk6rHRu/XZsaWN2vJOOeZBC9c1T2FpVtc8tLw00xBL2adDIjBuO15xkiRbow7guxGa7Y3KRGRavr5GoW8IxfGnYWnPzWScsQ3Iy5CCZaNLdRvJGPrvaH1yqhiSLTNqowGC4CGFFMAW9cILtvYEeUdEBK7PvFraboMDSsBiIra4ATfehnItgCAp4AnTj+8CxFXL0/QfwbKfLPESxeZUCKCheRyMPS/7epSBoU5yjmwYAd71YVSK2xMf9x4jXJMV0MejLcipeAE93W+E6AfOWxTV/j1xhyuXNVL4Qi729qFfR/uqrUTQWPZshNx+QbIGh+GlMo0CMCTIZytdREFumGEGPklKrY0Xm2sr7auC4gXmVkQ+R28V+OZd5C/OICw8XqC3w1usJxD2a8LjGOHQwwQq2sHi4e84ETQTPMGx0TuyjUZ9GxYD7vuSZ6YCRwC6j371SD/36sPHkJRXBW1SCkOSbpCCcwGH6FYdj0o1pBg="
+  },
+  "parserRejectionCases": [
+    {
+      "id": "reject-kdf-memlimit-too-low",
+      "category": "kdf_bounds",
+      "input": {
+        "alg": "argon2id13",
+        "opslimit": 3,
+        "memlimit": 16777216,
+        "saltB64": "EBESExQVFhcYGRobHB0eHw=="
+      },
+      "expectedError": "KDF_PARAMS_OUT_OF_BOUNDS",
+      "note": "16 MiB is below minimum 32 MiB (33554432)."
+    },
+    {
+      "id": "reject-kdf-memlimit-too-high",
+      "category": "kdf_bounds",
+      "input": {
+        "alg": "argon2id13",
+        "opslimit": 3,
+        "memlimit": 536870912,
+        "saltB64": "EBESExQVFhcYGRobHB0eHw=="
+      },
+      "expectedError": "KDF_PARAMS_OUT_OF_BOUNDS",
+      "note": "512 MiB exceeds maximum 256 MiB (268435456) DoS bound."
+    },
+    {
+      "id": "reject-kdf-opslimit-too-low",
+      "category": "kdf_bounds",
+      "input": {
+        "alg": "argon2id13",
+        "opslimit": 1,
+        "memlimit": 67108864,
+        "saltB64": "EBESExQVFhcYGRobHB0eHw=="
+      },
+      "expectedError": "KDF_PARAMS_OUT_OF_BOUNDS"
+    },
+    {
+      "id": "reject-base64-missing-padding",
+      "category": "canonical_base64",
+      "input": "AAECAwQFBgcICQoLDA0ODw",
+      "expectedError": "INVALID_BASE64",
+      "note": "Missing trailing '==' padding violates canonical RFC 4648 Base64."
+    },
+    {
+      "id": "reject-base64-non-zero-pad-bits",
+      "category": "canonical_base64",
+      "input": "AAECAwQFBgcICQoLDA0ODx==",
+      "expectedError": "INVALID_BASE64",
+      "note": "Non-canonical non-zero trailing pad bits in final Base64 quantum."
+    },
+    {
+      "id": "reject-recovery-kit-nonzero-trailing-bits",
+      "category": "recovery_kit",
+      "input": "PV1-73OL-VGDW-KQZB-B7W4-XKMH-MVBS-CD7N-ZOUY-OZKD-EEH6-3S5J-Q5SU-GIIB",
+      "expectedError": "INVALID_RECOVERY_KEY",
+      "note": "Last Base32 symbol 'B' has non-zero unused trailing 4 bits (must be 0)."
+    },
+    {
+      "id": "reject-recovery-kit-missing-prefix",
+      "category": "recovery_kit",
+      "input": "73OL-VGDW-KQZB-B7W4-XKMH-MVBS-CD7N-ZOUY-OZKD-EEH6-3S5J-Q5SU-GIIA",
+      "expectedError": "INVALID_RECOVERY_KEY"
+    },
+    {
+      "id": "reject-recovery-kit-invalid-separator",
+      "category": "recovery_kit",
+      "input": "PV1_73OL_VGDW_KQZB_B7W4_XKMH_MVBS_CD7N_ZOUY_OZKD_EEH6_3S5J_Q5SU_GIIA",
+      "expectedError": "INVALID_RECOVERY_KEY"
+    },
+    {
+      "id": "reject-unknown-wrap-scheme-version",
+      "category": "wrap_scheme",
+      "input": {
+        "wrapSchemeVersion": 2
+      },
+      "expectedError": "UNSUPPORTED_WRAP_SCHEME_VERSION",
+      "note": "v1 clients must reject reserved/unknown wrapSchemeVersion values."
+    },
+    {
+      "id": "reject-android-app-missing-signing-cert",
+      "category": "android_app_binding",
+      "input": {
+        "packageName": "com.example.app",
+        "signingCertSha256": ""
+      },
+      "expectedError": "INVALID_ANDROID_APP_BINDING",
+      "note": "Omitted or empty signingCertSha256 must never authorize package-only autofill."
+    }
+  ]
+}
